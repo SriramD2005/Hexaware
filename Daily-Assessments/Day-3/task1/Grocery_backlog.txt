@@ -1,0 +1,93 @@
+1. Product vision and Scrum roles
+For busy families and working people who don’t have time to visit the store, our app lets them order groceries from our supermarket chain and get them delivered at a time that suits them. Unlike calling the store or standing in the billing queue, they can see what is available, pay easily and track the order.
+Role	What they do	One anti-pattern
+Product Owner	Owns the backlog and decides what gives the most value	Changes priorities in the middle of a sprint without talking to the team
+Scrum Master	Helps the team follow Scrum and removes blockers	Acts like a project manager and assigns tasks to people
+Developers	Design, build and test a working increment every sprint	Leave all testing to the last two days of the sprint
+2. Epics and user stories
+ID	Epic	User story
+US01	Browse and Search	As a shopper, I want to browse products by category so that I can find items without knowing their exact names.
+US02	Browse and Search	As a shopper, I want to search for a product by name so that I can find it quickly.
+US03	Browse and Search	As a shopper, I want to filter products by price, brand and veg/non-veg so that I can choose what suits me.
+US04	Browse and Search	As a shopper, I want search suggestions after typing three letters so that I can pick a product with less typing.
+US05	Cart and Checkout	As a shopper, I want to add, change and remove items in my cart so that I order the right quantity.
+US06	Cart and Checkout	As a shopper, I want to choose my address and delivery slot so that the order reaches me when I am home.
+US07	Cart and Checkout	As a shopper, I want to pay by UPI or card so that I can complete my order without cash.
+US08	Cart and Checkout	As a shopper, I want to choose cash on delivery so that I can order without paying online.
+US09	Cart and Checkout	As a shopper, I want to sign in with a mobile OTP so that my cart and addresses are saved.
+US10	Delivery Tracking	As a shopper, I want to see my order status so that I know when to expect it.
+US11	Delivery Tracking	As a shopper, I want to see the delivery partner on a live map so that I can be ready at the door.
+US12	Delivery Tracking	As a shopper, I want to rate my delivery so that the store can improve its service.
+3. INVEST check
+INVEST means Independent, Negotiable, Valuable, Estimable, Small and Testable. We checked our first draft against all six.
+Story	I	N	V	E	S	T	Result
+US01	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US02	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US03	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US04 (draft)	Yes	Yes	Yes	No	No	No	Fail
+US05	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US06	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US07 (draft)	No	Yes	Yes	No	No	Yes	Fail
+US08	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US09	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US10	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US11	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US12	Yes	Yes	Yes	Yes	Yes	Yes	Pass
+US04 rewrite
+• Before: As a shopper, I want a better search so that I can find things easily.
+• Problem: “Better” can’t be estimated or tested, and it could mean many features.
+• After: As a shopper, I want search suggestions after typing three letters so that I can pick a product with less typing.
+US07 rewrite
+• Before: As a shopper, I want to pay by UPI, card, wallet or net banking and get refunds so that payment is easy.
+• Problem: It is too big for one sprint item, and refunds depend on order cancellation.
+• After: As a shopper, I want to pay by UPI or card so that I can complete my order without cash. Wallets, net banking and refunds move to later stories.
+4. Acceptance criteria
+US02: Search by name
+• Given I am on the home page, when I search for “rice”, then I see matching products with price and stock status.
+US05: Manage cart
+• Given a product is in my cart, when I increase its quantity, then the cart total updates immediately.
+US06: Address and slot
+• Given I have items in my cart, when I pick a saved address and an open slot, then both are shown in the order summary.
+US07: Online payment
+• Given my order summary is ready, when my UPI or card payment succeeds, then the order is placed and I get an order ID.
+• Negative: Given my order summary is ready, when the payment fails, then no order is placed, my cart stays as it is and I can try again.
+US10: Order status
+• Given I have placed an order, when the store marks it as out for delivery, then my order page shows “Out for delivery”.
+5. Prioritised backlog and estimates
+We used MoSCoW for priority and the Fibonacci scale (1, 2, 3, 5, 8, 13) for story points.
+Order	ID	Story	Priority	Points
+1	US09	OTP sign-in	Must	3
+2	US01	Browse by category	Must	3
+3	US02	Search by name	Must	3
+4	US05	Manage cart	Must	3
+5	US06	Address and delivery slot	Must	5
+6	US07	Pay by UPI or card	Must	8
+7	US10	Order status	Must	5
+8	US08	Cash on delivery	Should	2
+9	US03	Product filters	Should	5
+10	US04	Search suggestions	Could	5
+11	US11	Live map tracking	Could	8
+12	US12	Rate delivery	Won’t (this release)	2
+Total is 52 points: Must 30, Should 7, Could 13 and Won’t 2.
+Reference story
+We took US01 (browse by category) as our reference at 3 points. Everyone understands it, it needs a screen, an API and a database query, and it has no third-party service. So it is small but still touches the whole app, which makes it easy to compare others with it.
+Planning Poker
+Each member picks a card privately and all cards are shown together. If the numbers differ, the highest and lowest voters explain why and we vote again.
+• US07 got 8 because of the payment gateway and failure cases.
+• US11 got 8 because maps and live location are new to the team.
+• US08 got 2 because it skips the gateway and mostly saves a payment type.
+6. Definition of Ready and Definition of Done
+Definition of Ready
+A story can enter a sprint only if:
+• It is written in the “As a / I want / so that” format.
+• Its acceptance criteria are written and understood by the team.
+• It has a priority and a story point estimate.
+• It is small enough to finish within one sprint.
+• Its dependencies and needed designs or API access are sorted out.
+Definition of Done
+A story is done only if:
+• All acceptance criteria pass, including negative cases.
+• The code is reviewed by another team member and merged.
+• Unit and integration tests pass.
+• It works on the test server with no major bugs open.
+• Related notes are updated and the Product Owner accepts it.

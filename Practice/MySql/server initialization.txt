@@ -1,0 +1,14 @@
+server initialization:
+Navigate to your MySQL folder:
+cd C:\Users\srira\Downloads\mysql-8.0.46-winx64\mysql-8.0.46-winx64
+
+bin\mysqld --initialize --console
+bin\mysqld --console
+
+client side:
+Navigate to your MySQL folder:
+cd C:\Users\srira\Downloads\mysql-8.0.46-winx64\mysql-8.0.46-winx64
+
+
+Connect:
+bin\mysql -u root -p
