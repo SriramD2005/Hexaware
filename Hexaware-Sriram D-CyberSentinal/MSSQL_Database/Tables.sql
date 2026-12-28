@@ -1,3 +1,6 @@
+CREATE DATABASE cyber_sentinal;
+GO
+USE cyber_sentinal;
 create table Client(
     ClientId int primary key identity(1,1),
     companyName VARCHAR(100)
