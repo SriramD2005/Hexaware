@@ -1,0 +1,17 @@
+drop table empnull;
+drop table deptnull;
+CREATE TABLE DeptNull (
+ dept_id INT PRIMARY KEY
+) ENGINE=InnoDB;
+CREATE TABLE EmpNull (
+ eid INT PRIMARY KEY, dept_id INT NULL,
+ CONSTRAINT fk_en_dept FOREIGN KEY (dept_id)
+ REFERENCES DeptNull(dept_id)
+ ON DELETE SET NULL ON UPDATE SET NULL
+) ENGINE=InnoDB;
+INSERT INTO DeptNull VALUES(10),(20);
+INSERT INTO EmpNull VALUES(1,10),(2,10),(3,20);
+START TRANSACTION;
+DELETE FROM DeptNull WHERE dept_id=10;
+SELECT * FROM EmpNull ORDER BY eid;
+ROLLBACK;

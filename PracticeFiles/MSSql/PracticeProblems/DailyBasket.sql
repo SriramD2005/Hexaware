@@ -1,0 +1,95 @@
+DROP TABLE IF EXISTS TEST_RESULTS;
+DROP TABLE IF EXISTS ORDERS;       -- child first
+DROP TABLE IF EXISTS PRODUCTS;
+DROP TABLE IF EXISTS CUSTOMERS;
+SET NOCOUNT ON;
+CREATE TABLE CUSTOMERS (
+    CUSTOMER_ID   INT PRIMARY KEY,
+    CUSTOMER_NAME VARCHAR(50),
+    CITY          VARCHAR(30)
+);
+
+CREATE TABLE PRODUCTS (
+    PRODUCT_ID   INT PRIMARY KEY,
+    PRODUCT_NAME VARCHAR(50),
+    CATEGORY     VARCHAR(30),
+    UNIT_PRICE   DECIMAL(10,2),
+    STOCK_QTY    INT
+);
+
+CREATE TABLE ORDERS (
+    ORDER_ID    INT IDENTITY(1001,1) PRIMARY KEY,
+    CUSTOMER_ID INT REFERENCES CUSTOMERS(CUSTOMER_ID),
+    PRODUCT_ID  INT REFERENCES PRODUCTS(PRODUCT_ID),
+    QUANTITY    INT,
+    ORDER_DATE  DATE DEFAULT CAST(GETDATE() AS DATE)
+);
+
+CREATE TABLE TEST_RESULTS (
+    CALL_NO     INT,
+    OUTCOME     VARCHAR(50),
+    PRODUCT_ID  INT,
+    STOCK_AFTER INT
+);
+
+INSERT INTO CUSTOMERS VALUES
+(101, 'Arun',  'Chennai'),
+(102, 'Divya', 'Madurai'),
+(103, 'Karan', 'Salem');
+
+INSERT INTO PRODUCTS VALUES
+(1, 'Rice 5kg',       'Grocery', 420.00, 20),
+(2, 'Cooking Oil 1L', 'Grocery', 160.00, 5),
+(3, 'Toor Dal 1kg',   'Grocery', 150.00, 12);
+
+INSERT INTO ORDERS (CUSTOMER_ID, PRODUCT_ID, QUANTITY) VALUES
+(101, 1, 2),
+(102, 3, 1);
+
+GO
+CREATE OR ALTER TRIGGER TRG_ORDERS_REDUCE_STOCK
+ON ORDERS AFTER INSERT
+AS BEGIN
+    SET NOCOUNT ON;
+    DECLARE cur CURSOR LOCAL FAST_FORWARD FOR
+    SELECT PRODUCT_ID FROM inserted;
+    DECLARE @pid INT;
+    OPEN cur;
+    FETCH NEXT FROM cur into @pid;
+    while @@FETCH_STATUS = 0
+        BEGIN
+        UPDATE PRODUCTS SET STOCK_QTY = STOCK_QTY - (SELECT QUANTITY from inserted as i WHERE @pid = i.PRODUCT_ID)
+        WHERE @pid = PRODUCT_ID;
+        FETCH NEXT FROM cur INTO @pid;
+        END;
+    CLOSE cur;
+    DEALLOCATE cur;
+END;
+GO
+select * from PRODUCTS;
+INSERT INTO ORDERS (CUSTOMER_ID, PRODUCT_ID, QUANTITY) VALUES
+(102, 3, 7);
+select * from PRODUCTS;
+GO
+CREATE OR ALTER PROCEDURE USP_PLACE_ORDER(@CustomerId INT, @ProductId 
+INT, @Quantity INT)
+AS BEGIN
+    BEGIN TRY
+        BEGIN TRANSACTION
+            IF @Quantity <= 0 THROW 50001,  'Quantity 
+must be greater than zero.', 1
+            IF not exists (SELECT 1 from CUSTOMERS where CUSTOMER_ID = @CustomerId)
+                THROW 50002, 'Customer does not exist.', 1
+            IF (select STOCK_QTY FROM PRODUCTS WHERE PRODUCT_ID = @ProductId) < @Quantity
+                THROW 50003, 'Insufficient stock.', 1;
+            INSERT into ORDERS(CUSTOMER_ID, PRODUCT_ID, QUANTITY)
+            VALUES (@CustomerId, @ProductId, @Quantity);
+        COMMIT;
+    END TRY
+    BEGIN CATCH
+        if @@TRANCOUNT > 0 ROLLBACK;
+        THROW;
+    END CATCH;
+END;
+GO
+EXEC USP_PLACE_ORDER 101, @productid = 2, @quantity = -1;

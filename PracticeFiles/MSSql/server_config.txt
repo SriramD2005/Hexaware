@@ -1,0 +1,11 @@
+MSSQL
+instance Name: MSSQLSERVER
+Server Name: Sriram
+Server=localhost;Database=master;Trusted_Connection=True;
+sql administrator:
+SRIRAM\srira
+SRIRAM\srira
+
+for doing in cmd: sqlcmd -S SRIRAM -No -E
+
+mongodb: mongodb://localhost:27017

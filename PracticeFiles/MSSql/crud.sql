@@ -1,0 +1,32 @@
+use EmployeeDB;
+SELECT * FROM Employee WHERE EmpId = 101;
+SELECT * FROM Employee WHERE Department = 'IT';
+SELECT * FROM Employee WHERE Salary > 40000;
+SELECT EmpName, Salary FROM Employee;
+SELECT TOP 5 * FROM Employee ORDER BY EmpId;
+UPDATE Employee SET Salary = 50000 WHERE EmpId = 101;
+UPDATE Employee SET Salary = 60000, Department = 'HR' WHERE EmpId = 103;
+UPDATE Employee SET Salary = Salary * 1.10 WHERE Department = 'IT';
+DELETE FROM Employee WHERE EmpId = 101;
+DELETE FROM Employee WHERE Department = 'Sales';
+CREATE TABLE Student (    StudentId INT IDENTITY(1,1) PRIMARY KEY,    StudentName VARCHAR(50),    Age INT );
+INSERT INTO Student (StudentName, Age) VALUES ('Ravi', 22), ('Priya', 23); SELECT * FROM Student ORDER BY StudentId;
+BEGIN TRANSACTION;
+-- Run one practice INSERT, UPDATE or DELETE here. 
+SELECT * FROM Employee ORDER BY EmpId;
+ROLLBACK TRANSACTION;
+INSERT INTO Employee VALUES (111, 'Neha', 26, 42000, 'IT');
+SELECT * FROM Employee ORDER BY EmpId;
+SELECT * FROM Employee WHERE Age > 25;
+SELECT * FROM Employee WHERE Department = 'HR';-- Expected: Priya and Divya (2 rows).
+SELECT * FROM Employee WHERE Salary BETWEEN 30000 AND 50000;
+SELECT * FROM Employee ORDER BY Salary DESC;
+SELECT TOP 3 * FROM Employee ORDER BY Salary DESC, EmpId;
+UPDATE Employee SET Salary = 70000 WHERE EmpId = 105;
+UPDATE Employee SET Salary = Salary * 1.05;
+UPDATE Employee SET Department = 'Finance' WHERE EmpId = 106;
+DELETE FROM Employee WHERE EmpId = 110;
+DELETE FROM Employee WHERE Age > 30;
+SELECT COUNT(*) AS TotalEmployees FROM Employee;
+SELECT MAX(Salary) AS HighestSalary FROM Employee;
+SELECT AVG(Salary) AS AverageSalary FROM Employee;

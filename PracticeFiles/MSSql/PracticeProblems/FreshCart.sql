@@ -1,0 +1,79 @@
+DROP TABLE customers;
+CREATE TABLE CUSTOMERS (
+    CUSTOMER_ID   INT PRIMARY KEY,
+    CUSTOMER_NAME VARCHAR(50),
+    EMAIL         VARCHAR(100),
+    PHONE         VARCHAR(15),
+    CITY          VARCHAR(30)
+);
+
+DROP TABLE ORDERS;
+CREATE TABLE ORDERS (
+    ORDER_ID     INT PRIMARY KEY,
+    CUSTOMER_ID  INT FOREIGN KEY REFERENCES CUSTOMERS(CUSTOMER_ID),
+    ORDER_DATE   DATE,
+    ORDER_AMOUNT DECIMAL(10,2),
+    STATUS       VARCHAR(20)
+);
+
+INSERT INTO CUSTOMERS VALUES
+(1, 'Sneha Iyer',  'sneha@example.com', '9000000001', 'Chennai'),
+(2, 'Arjun Mehta', 'arjun@example.com', '9000000002', 'Bengaluru'),
+(3, 'Priya Nair',  'priya@example.com', '9000000003', 'Kochi'),
+(4, 'Karan Shah',  'karan@example.com', '9000000004', 'Pune');
+
+INSERT INTO ORDERS VALUES
+(101, 1, '2026-01-05', 4500.00, 'DELIVERED'),
+(102, 1, '2026-02-10', 3000.00, 'SHIPPED'),
+(103, 2, '2026-01-12', 2500.00, 'DELIVERED'),
+(104, 2, '2026-02-15', 2000.00, 'DELIVERED'),
+(105, 2, '2026-03-01', 1200.00, 'PLACED'),
+(106, 3, '2026-01-20', 2000.00, 'DELIVERED'),
+(107, 3, '2026-02-25', 4000.00, 'CANCELLED');
+
+-- write your statements below
+GO
+CREATE VIEW CUSTOMER_SPENDING_SUMMARY AS
+SELECT c.customer_id, c.customer_name, c.city, o.ORDER_ID, o.order_date, o.order_amount, o.status 
+FROM CUSTOMERS AS c LEFT JOIN ORDERS AS o
+ON c.CUSTOMER_ID = o.CUSTOMER_ID;
+GO
+CREATE OR ALTER FUNCTION dbo.isDelivered(@status VARCHAR(20))
+RETURNS INT
+AS BEGIN
+IF @status = 'DELIVERED' RETURN 1
+RETURN NULL
+END;
+GO
+CREATE OR ALTER FUNCTION dbo.isCancelled(@status VARCHAR(20))
+RETURNS INT
+AS BEGIN
+IF @status = 'CANCELLED' RETURN 1
+RETURN NULL
+END;
+GO
+CREATE OR ALTER FUNCTION getAmountIfNotCancelled(@orderid INT)
+RETURNS INT
+AS BEGIN
+IF (select status from ORDERS WHERE ORDER_ID = @orderid) != 'CANCELLED'
+RETURN (SELECT ORDER_AMOUNT FROM ORDERS where ORDER_ID = @orderid);
+RETURN 0;
+END;
+GO
+CREATE VIEW MY_view as 
+SELECT CUSTOMER_NAME, CITY, 
+COUNT(ORDER_ID) as TOTAL_ORDERS,
+COUNT(dbo.isDelivered(STATUS)) AS DELIVERED_ORDERS,
+COUNT(dbo.isCancelled(STATUS)) AS CANCELLED_ORDERS,
+SUM(dbo.getAmountIfNotCancelled(ORDER_ID)) AS NET_SPENT,
+(CASE when SUM(dbo.getAmountIfNotCancelled(ORDER_ID)) >= 7000 then 'GOLD'
+      when SUM(dbo.getAmountIfNotCancelled(ORDER_ID)) >= 3000 then 'SILVER'
+      else 'BRONZE'
+      END) AS tier
+FROM CUSTOMERS AS c LEFT JOIN ORDERS AS o
+ON c.CUSTOMER_ID = o.CUSTOMER_ID
+GROUP BY c.CUSTOMER_ID, CUSTOMER_NAME, CITY;
+GO
+SELECT * FROM MY_view 
+where NET_SPENT > (select avg(NET_SPENT) from MY_view)
+ORDER BY NET_SPENT;
