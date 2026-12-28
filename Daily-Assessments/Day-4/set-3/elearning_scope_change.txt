@@ -1,0 +1,43 @@
+Day 4 - Set 3: E-learning Scope Change
+
+Note: No backlog or completed-points table was attached, so I used sample data.
+
+1) Sprint plan
+Velocity is 30 points. Sample sprint backlog:
+L1 Course progress page - 8
+L2 Quiz retake - 5
+L3 Course search - 5
+L4 Completion notification - 5
+L5 Accessibility fixes - 7
+Total: 30 points
+
+Sprint Goal: Learners can finish a course, follow their progress, and get a clear completion confirmation; all selected acceptance criteria pass.
+
+2) Day 6 request: certificate download
+First check whether it helps the Sprint Goal and get the developers' impact estimate. If the certificate story is about 5 points and the team can swap it for the 5-point course search story without putting the goal at risk, the PO and developers can agree to that swap. The PO orders the backlog; the team does not just add work mid-sprint. If the swap risks the goal or needs more work, certificate download waits for the next sprint. The Sprint Goal stays the team's focus.
+
+3) Stand-up blocker
+Developer: "Yesterday I finished the certificate screen draft. Today I planned to connect it to completion data, but I'm blocked because the API contract is missing. I can't confirm the download behavior yet."
+Scrum Master follow-up: contact the API owner today, arrange a short contract decision with the PO/developer, and post an ETA. If it's not resolved by the agreed checkpoint, raise it with the engineering lead and help the team replan; don't leave the developer waiting silently.
+
+4) Velocity
+Sample completed-points table:
+Progress page: 8 points, done
+Quiz retake: 5 points, done
+Completion notification: 5 points, done
+Accessibility fixes: 7 points, done
+Course search: 5 points, 80% done
+
+Velocity = 8 + 5 + 5 + 7 = 25 points. The 5-point search story is not Done, so it contributes zero this sprint; 80% complete does not count as 4 points. Finish it later and count the full estimate in the sprint where it meets the Definition of Done.
+
+5) Retro (Start / Stop / Continue)
+Start: agree API contracts before sprint planning.
+Stop: carrying almost-finished stories over without checking the blocker.
+Continue: pairing on acceptance tests.
+SMART actions:
+- Sam gets API contracts for all planned stories agreed by the next planning session.
+- Priya adds a mid-sprint blocker check to each daily stand-up for the next sprint.
+- The team reviews carry-over stories on day 1 of the next sprint and records a clear owner and next step.
+
+6) Automation and DoD
+Unit tests catch logic problems early; linting catches style and common mistakes; the pipeline runs build and tests on every change. A peer review checks the implementation and acceptance criteria before merge. If build, tests, review, or required checks fail, it is not Done and cannot merge. This makes the Definition of Done visible and repeatable rather than just a checklist someone remembers at the end.

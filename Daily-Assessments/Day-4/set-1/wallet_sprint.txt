@@ -1,0 +1,54 @@
+Day 4 - Set 1: Digital Wallet
+
+Note: No backlog or completed-points table was attached, so I used small sample numbers.
+
+1) Planning
+Past velocity: (21 + 24 + 23) / 3 = 22.67 points. I would plan 23 points, the closest whole-point fit.
+
+Sprint backlog:
+W1 Show wallet balance - 8
+W2 View recent transactions - 5
+W3 Get payment confirmation alerts - 5
+W4 Spending category summary - 5
+Total: 23 points
+
+Sprint Goal: By day 10, customers can check their balance and recent activity and get a correct payment confirmation; all selected stories pass their acceptance tests.
+
+2) Board tasks (three stories)
+W1 - Show wallet balance (8)
+- Read balance API / confirm response fields - 3h
+- Build balance screen and loading/error states - 8h
+- Add unit tests and review - 4h
+
+W2 - Recent transactions (5)
+- Confirm history API and paging - 3h
+- Build transaction list - 6h
+- Test empty state and sorting - 3h
+
+W3 - Payment alerts (5)
+- Add notification event handling - 5h
+- Show confirmation in the app - 4h
+- Test success/failure cases - 3h
+
+3) Day 3 stand-up
+Maya: Yesterday I finished the balance API hookup. Today I’m adding the loading state. Impediment: waiting on the API error examples.
+Arun: Yesterday I built the transaction list. Today I’ll add paging and tests. Impediment: none.
+Lee: Yesterday I wired the payment event. Today I’ll finish the confirmation screen. Impediment: test notifications are delayed.
+
+Impediment log: API error examples and test notifications are needed. Impact: may delay W1/W3 testing. Owners: API team and notification service owner; Scrum Master follows up today and escalates to the engineering lead if still blocked tomorrow. Expected resolution: day 4.
+
+4) Day 4 change
+Add refund-to-wallet (5 points) and remove spending category summary (5 points). The PO decides priority; the developers confirm what fits, and the team agrees the swap. Total stays 23. The Sprint Goal stays the same: reliable wallet activity and payment status, now including refunds. We won't silently add work on top.
+
+5) Burndown
+Sample daily completed points: 0, 2, 2, 2, 2, 3, 3, 4, 3, 2 (total 23).
+Day:                 1  2  3  4  5  6  7  8  9  10
+Remaining points:   23 21 19 17 15 12  9  5  2   0
+Trend: work is moving each day, with faster completion late in the sprint. The team should check why testing/acceptance lands late and try to finish smaller slices earlier.
+
+6) Retro and pipeline
+Went well: the goal stayed clear and the team made a like-for-like scope swap.
+Improve: get API examples and test data earlier.
+Actions: Maya will get API examples before planning next sprint. Lee will keep shared notification test data ready by day 1.
+
+DoD to pipeline: Build compiles the change; automated unit and integration tests pass; a peer reviews the code and acceptance criteria; then the approved change is merged. A failed build or test blocks merge. The merged result must still meet the story's acceptance criteria.

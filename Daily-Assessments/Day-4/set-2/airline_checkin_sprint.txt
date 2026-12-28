@@ -1,0 +1,48 @@
+Day 4 - Set 2: Airline Web Check-in
+
+Note: The prompt didn't include a backlog, working-hour assumption, or acceptance criteria. These are sample values; I assumed 8-hour days and a recent velocity near 28 points.
+
+1) Capacity and plan
+Capacity = 6 people x 8 days x 8 hours x 70% = 268.8 focused hours. Points aren't hours, so I use velocity as the point guide. I commit 26 points, below the assumed 28-point average, because the sandbox is a risk.
+
+Sprint Goal: Let passengers complete check-in, confirm their seat, and receive a usable boarding pass by sprint end.
+
+Selected backlog (26 points):
+C1 Choose or confirm seat - 8
+C2 Edit passenger details - 5
+C3 Complete check-in and see confirmation - 8
+C4 View/download boarding pass - 5
+
+Definition of Ready check: C1 has seat rules, UI, and sandbox dependency confirmed at planning; C2 has editable-field rules and validation; C3 has check-in API contract and success/error criteria; C4 has boarding pass format and download criteria. All have an owner, estimate, and testable acceptance criteria. The sandbox went down after planning, so C1 is now blocked rather than silently treated as ready.
+
+2) Impediment log
+Issue: Payment-gateway sandbox unavailable; seat-upgrade flow can't be tested.
+Impact: C1 acceptance testing is blocked; check-in work can continue.
+Owner: Scrum Master coordinates; gateway support owns service recovery.
+Escalation: Scrum Master contacts gateway support, then engineering manager/vendor contact if no response by the agreed checkpoint.
+Expected resolution: by day 5, confirm with support.
+Scrum Master action: open the support ticket, get an ETA, arrange a short daily update, and ask the PO/developers to replan if it misses the checkpoint. Use a mock only for non-final development tests; don't claim the real integration is done.
+
+3) Next-sprint refinement (sample top five)
+1. Change seat - 8 points, criteria and seat rules clear.
+2. Add baggage - 5 points, baggage limits and price shown.
+3. Upgrade seat - 13 points, too large; split into select upgrade (8) and pay/confirm upgrade (5). Re-estimate each after the split.
+4. Save passenger details - 5 points, consent and validation defined.
+5. Download boarding pass - 3 points, format and device behavior agreed.
+We leave the split upgrade stories out of Ready until the sandbox dependency is confirmed.
+
+4) Sprint Review
+Agenda: goal recap (2 min), live check-in demo (10 min), acceptance criteria and test results (5 min), stakeholder feedback (5 min), backlog follow-up (3 min).
+
+Demo script:
+- Enter valid passenger details; confirm invalid fields are rejected (C2).
+- Select an available seat; confirm it appears on the booking (C1). If the sandbox is still down, show the blocked state and do not claim payment success.
+- Complete check-in; show confirmation (C3).
+- Open and download the boarding pass (C4).
+- Ask stakeholders to confirm whether each stated criterion is met; record gaps as backlog items.
+
+5) Async stand-up (UTC+5:30 and UTC-5)
+Post before 10:00 UTC: "Yesterday I finished passenger validation. Today I’m testing check-in confirmation. Blocked: gateway sandbox is down, so seat upgrade testing can't finish. I added the support ticket and need an ETA by 15:00 UTC. No other blockers."
+Teammates reply in the same thread with yesterday/today/blocker and tag the Scrum Master for anything needing help.
+
+Compared with live: async gives both time zones a fair update window and a written record, but has slower discussion. A live stand-up is quicker for back-and-forth, but can be inconvenient across time zones. Keep it focused on coordination, not status reporting.
